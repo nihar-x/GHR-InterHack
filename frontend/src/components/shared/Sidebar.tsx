@@ -2,15 +2,28 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { BookOpenCheck, CalendarCheck2, ClipboardCheck, FileCheck2, LayoutDashboard, Users, type LucideIcon } from "lucide-react"
+import { BookOpenCheck, CalendarCheck2, ClipboardCheck, LayoutDashboard, MessageSquare, Users, type LucideIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 import type { UserRole } from "@/lib/mock-data/users"
 
 type NavItem = { label: string; href: string; icon: LucideIcon }
 const navigation: Record<UserRole, NavItem[]> = {
-  student: [{ label: "Dashboard", href: "/student/dashboard", icon: LayoutDashboard }, { label: "Milestones", href: "/student/milestones", icon: ClipboardCheck }, { label: "Attendance", href: "/student/attendance", icon: CalendarCheck2 }, { label: "Skill Gap Report", href: "/student/skill-gap", icon: BookOpenCheck }],
-  mentor: [{ label: "Dashboard", href: "/mentor/dashboard", icon: LayoutDashboard }, { label: "Add student", href: "/mentor/add-student", icon: Users }],
-  industry: [{ label: "Dashboard", href: "/industry/dashboard", icon: LayoutDashboard }],
+  student: [
+    { label: "Dashboard", href: "/student/dashboard", icon: LayoutDashboard },
+    { label: "Milestones", href: "/student/milestones", icon: ClipboardCheck },
+    { label: "Attendance", href: "/student/attendance", icon: CalendarCheck2 },
+    { label: "Skill Gap Report", href: "/student/skill-gap", icon: BookOpenCheck },
+    { label: "Messages", href: "/student/messages", icon: MessageSquare },
+  ],
+  mentor: [
+    { label: "Dashboard", href: "/mentor/dashboard", icon: LayoutDashboard },
+    { label: "Add student", href: "/mentor/add-student", icon: Users },
+    { label: "Messages", href: "/mentor/messages", icon: MessageSquare },
+  ],
+  industry: [
+    { label: "Dashboard", href: "/industry/dashboard", icon: LayoutDashboard },
+    { label: "Messages", href: "/industry/messages", icon: MessageSquare },
+  ],
 }
 
 export function Sidebar({ role = "student" }: { role?: UserRole }) {
